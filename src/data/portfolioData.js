@@ -50,9 +50,10 @@ export const PROJECTS = [
   },
   {
     id: "02",
-    category: "SAAS / DASHBOARD",
-    title: "Clarity",
-    description: "Workspace de gestão que centraliza projetos, métricas e comunicação numa experiência simples.",
+    category: "SAAS / Sistema de gestão escolar",
+    title: "Palanca School",
+    description: "SAAS sistema de gestão escolar para escolas, ensino primario até ensino secundario.",
+    img: 'palanca_school.png',
     link: "#",
   },
   {
