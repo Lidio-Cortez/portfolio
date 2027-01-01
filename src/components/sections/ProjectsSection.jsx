@@ -1,56 +1,49 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
-import { PROJECTS } from '../../data/portfolioData';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { PROJECT_FILTERS, PROJECTS } from '../../data/portfolioData';
+import { ProjectCard } from '../ui/ProjectCard';
+import { SectionHeader } from '../ui/Reveal';
+import { VideoModal } from '../ui/VideoModal';
 
 export function ProjectsSection() {
+  const [filter, setFilter] = useState('all');
+  const [playing, setPlaying] = useState(null);
+
+  // Só mostra os filtros que têm projectos
+  const filters = PROJECT_FILTERS.filter((f) => f.id === 'all' || PROJECTS.some((p) => p.type === f.id));
+  const list = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
+
   return (
-    <section id="projetos" className="px-6 lg:px-16 py-24 border-t border-slate-200 dark:border-white/5 bg-slate-100/50 dark:bg-[#090c12]">
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6"
-      >
-        <div className="space-y-4">
-          <div className="font-mono text-xs text-slate-500 dark:text-gray-400 tracking-widest uppercase">PROJETOS EM DESTAQUE</div>
-          <h2 className="text-4xl sm:text-6xl font-light tracking-tight text-slate-900 dark:text-white">Trabalho recente</h2>
-        </div>
-        <p className="text-slate-600 dark:text-gray-400 text-sm max-w-md font-light">
-          Uma seleção de produtos onde estratégia, design e código trabalham juntos.
-        </p>
-      </motion.div>
+    <section id="projectos" className="border-t border-slate-200 bg-slate-50/70 py-24 dark:border-white/[0.06] dark:bg-ink-900/50 sm:py-32">
+      <div className="container-x">
+        <SectionHeader eyebrow="Portfólio" title="Projectos" accent="recentes.">
+          <div className="flex flex-wrap gap-1 rounded-full border border-slate-200 bg-white p-1 dark:border-white/10 dark:bg-white/[0.03]" role="tablist" aria-label="Filtrar projectos">
+            {filters.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                aria-selected={filter === f.id}
+                onClick={() => setFilter(f.id)}
+                className={`relative rounded-full px-4 py-2 text-[13px] transition-colors ${filter === f.id ? 'text-white dark:text-ink' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'}`}
+              >
+                {filter === f.id && <motion.span layoutId="proj-filter" className="absolute inset-0 rounded-full bg-slate-900 dark:bg-white" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+                <span className="relative">{f.label}</span>
+              </button>
+            ))}
+          </div>
+        </SectionHeader>
 
-      <div className="grid md:grid-cols-3 gap-8">
-        {PROJECTS.map((proj, idx) => (
-          <motion.div 
-            key={proj.id}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: idx * 0.15 }}
-            whileHover={{ y: -8, transition: { duration: 0.2 } }}
-            className="border border-slate-200 dark:border-white/5 bg-white dark:bg-[#0a0d14] overflow-hidden group cursor-pointer shadow-sm dark:shadow-none"
-          >
-            <div className="aspect-[4/3]  p-6 border-b border-slate-200 dark:border-white/5 relative flex items-center justify-center"  style={{ backgroundImage: `url(${proj.img})`, backgroundSize: '100% 110%' }}>
-
-            </div>
-
-            <div className="p-6 space-y-4">
-              <div className="flex items-center justify-between font-mono text-[10px] text-slate-400 dark:text-gray-500">
-                <span>{proj.id}</span>
-                <span>{proj.category}</span>
-              </div>
-              <h3 className="text-2xl font-light text-slate-900 dark:text-white">{proj.title}</h3>
-              <p className="text-xs text-slate-600 dark:text-gray-400 font-light leading-relaxed">{proj.description}</p>
-              <a href={proj.link} target='__blank' className="inline-flex items-center gap-2 font-mono text-xs text-slate-900 dark:text-white pt-2 hover:text-slate-600 dark:hover:text-gray-300 transition-colors">
-                VER PROJETO <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </motion.div>
-        ))}
+        <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+          <AnimatePresence mode="popLayout">
+            {list.map((p, i) => (
+              <ProjectCard key={p.id} project={filter === 'all' ? p : { ...p, featured: false }} index={i} onPlay={setPlaying} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
+
+      <VideoModal project={playing} onClose={() => setPlaying(null)} />
     </section>
   );
 }

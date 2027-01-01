@@ -3,11 +3,37 @@
 @tailwind utilities;
 
 @layer base {
-  /* Para scroll suave no CSS */
-html {
-  scroll-behavior: smooth;
-}
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   body {
-    @apply bg-slate-50 text-slate-900 dark:bg-[#07090e] dark:text-white transition-colors duration-300 antialiased;
+    @apply bg-white text-slate-900 dark:bg-ink dark:text-white antialiased transition-colors duration-300;
+    font-feature-settings: "cv11", "ss01";
   }
+  ::selection { @apply bg-accent text-ink; }
+  :focus-visible { @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-white dark:ring-offset-ink; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
+  .eyebrow { @apply inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400; }
+  .eyebrow::before { content: ""; @apply h-px w-6 bg-accent; }
+  .h-section { @apply font-display text-4xl font-medium tracking-tight sm:text-5xl lg:text-6xl; }
+  .muted { @apply text-slate-600 dark:text-slate-400; }
+  .card { @apply rounded-2xl border border-slate-200 bg-white dark:border-white/[0.07] dark:bg-ink-900; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-slate-900 text-white hover:bg-slate-700 dark:bg-white dark:text-ink dark:hover:bg-slate-200; }
+  .btn-accent { @apply btn bg-accent text-ink hover:brightness-105 hover:shadow-[0_8px_30px_-6px_rgba(245,165,36,0.55)]; }
+  .btn-ghost { @apply btn border border-slate-300 text-slate-800 hover:border-slate-900 hover:bg-slate-50 dark:border-white/15 dark:text-slate-200 dark:hover:border-white/40 dark:hover:bg-white/5; }
+  .input { @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 dark:border-white/10 dark:bg-ink-800 dark:text-white dark:placeholder:text-slate-500; }
+  .label { @apply mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300; }
+  .grid-bg {
+    background-image: linear-gradient(to right, rgba(100,116,139,.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(100,116,139,.12) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
